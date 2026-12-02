@@ -1,0 +1,11 @@
+# WKConsole++
+
+A GUI spawn menu for White Knuckle, built on top of the game console.
+
+- Press **F7** (configurable) in a run to open it.
+- **Items** tab: LMB gives 1, Shift+LMB gives 5.
+- **Perks** tab: station-style cards with a tooltip. LMB adds, Shift+LMB adds 5, RMB removes one stack.
+- Cheats are required. The first time you open the menu with cheats off it asks to enable them (stats saving is disabled while cheats are on).
+- Languages: English, Russian (config: Language = auto/en/ru).
+
+Config: BepInEx/config/com.wkconsoleplus.cfg
