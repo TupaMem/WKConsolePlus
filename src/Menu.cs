@@ -47,6 +47,7 @@ namespace WKConsolePlus
         // Station-computer look: brown background, amber text, red highlights, 2px square borders.
         static readonly Color Bg = new Color(0.14f, 0.085f, 0.04f, 0.97f);
         internal static readonly Color Panel = new Color(0.09f, 0.055f, 0.025f, 1f);
+        internal static readonly Color PanelDark = new Color(0.065f, 0.038f, 0.016f, 1f); // sub-category rows
         internal static readonly Color Hi = new Color(0.27f, 0.10f, 0.04f, 1f);
         internal static readonly Color Amber = new Color(1f, 0.72f, 0.15f, 1f);
         internal static readonly Color AmberDim = new Color(0.58f, 0.42f, 0.12f, 1f);
@@ -564,10 +565,10 @@ namespace WKConsolePlus
 
         static void AddRow(int depth, string label, bool selected, Action click)
         {
-            var box = Box(treeContent, "Row", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, selected ? Red : Panel, selected ? Hi : Panel);
+            var box = Box(treeContent, "Row", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, selected ? Red : Panel, selected ? Hi : depth > 0 ? PanelDark : Panel);
             box.outer.gameObject.AddComponent<LayoutElement>().preferredHeight = 32;
             box.outer.gameObject.AddComponent<Button>().onClick.AddListener(() => click());
-            var tr = Rect("T", box.inner, Vector2.zero, Vector2.one, new Vector2(8 + depth * 18, 0), new Vector2(-4, 0));
+            var tr = Rect("T", box.inner, Vector2.zero, Vector2.one, new Vector2(8 + depth * 30, 0), new Vector2(-4, 0));
             Txt(tr, label, 20, TextAlignmentOptions.MidlineLeft, selected ? Red : Amber);
             treeRows.Add(box.outer.gameObject);
         }

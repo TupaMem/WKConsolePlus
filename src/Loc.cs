@@ -19,7 +19,7 @@ namespace WKConsolePlus
             ["deleted"] = new[] { "Deleted: ", "Удалено: " },
             ["search"] = new[] { "Search...", "Поиск..." },
             ["all"] = new[] { "All", "Все" },
-            ["other"] = new[] { "Other", "Прочее" },
+            ["other"] = new[] { "Misc", "Прочее" },
             ["hint_items"] = new[] { "LMB: give 1   Shift+LMB: give 5   Ctrl+LMB: spawn in front of you", "ЛКМ: выдать 1   Shift+ЛКМ: выдать 5   Ctrl+ЛКМ: заспавнить перед собой" },
             ["hint_perks"] = new[] { "LMB: add   Shift+LMB: add 5   RMB: remove one stack", "ЛКМ: добавить   Shift+ЛКМ: добавить 5   ПКМ: убрать один стак" },
             ["hint_entities"] = new[] { "LMB: spawn in front of you", "ЛКМ: заспавнить перед собой" },
@@ -28,17 +28,17 @@ namespace WKConsolePlus
             ["yes"] = new[] { "Enable", "Включить" },
             ["no"] = new[] { "Cancel", "Отмена" },
             // perk categories
-            ["pc_std"] = new[] { "Standard", "Обычные" }, ["pc_debuff"] = new[] { "Debuffs", "Дебафы" }, ["pc_unstable"] = new[] { "Unstable", "Нестабильные" },
+            ["pc_std"] = new[] { "Standard", "Обычные" }, ["pc_debuff"] = new[] { "Debuffs", "Дебафы" }, ["pc_unstable"] = new[] { "Experimental", "Экспериментальные" },
             ["pc_delta"] = new[] { "Delta", "Дельта" }, ["pc_rho"] = new[] { "Rho", "Ро" }, ["pc_chimney"] = new[] { "Chimney", "Дымоход" },
-            ["pc_trinket"] = new[] { "Trinkets", "Талисманы" }, ["pc_bind"] = new[] { "Complications", "Усложнения" }, ["pc_dev"] = new[] { "Dev", "Dev" },
+            ["pc_trinket"] = new[] { "Trinkets", "Талисманы" }, ["pc_bind"] = new[] { "Bindings", "Усложнения" }, ["pc_dev"] = new[] { "Dev", "Dev" },
             // item categories
             ["ic_weapons"] = new[] { "Weapons", "Оружие" }, ["ic_tools"] = new[] { "Tools", "Инструменты" }, ["ic_consumables"] = new[] { "Consumables", "Расходники" },
-            ["ic_disks"] = new[] { "Disks", "Диски" }, ["ic_trinkets"] = new[] { "Charms", "Брелки" }, ["ic_artifacts"] = new[] { "Artifacts", "Артефакты" },
+            ["ic_disks"] = new[] { "Disks", "Диски" }, ["ic_trinkets"] = new[] { "Trinkets", "Брелки" }, ["ic_artifacts"] = new[] { "Artifacts", "Артефакты" },
             ["ic_misc"] = new[] { "Misc", "Прочее" }, ["ic_dev"] = new[] { "Dev", "Dev" },
             // entity categories
-            ["ec_periph"] = new[] { "Peripherals", "Периферии" }, ["ec_mech"] = new[] { "Mechanisms", "Механизмы" },
+            ["ec_periph"] = new[] { "Periphery", "Периферии" }, ["ec_mech"] = new[] { "Mechanisms", "Механизмы" },
             ["ec_lambda"] = new[] { "Lambda", "Лямбда" }, ["ec_zeta"] = new[] { "Zeta", "Зета" },
-            ["ec_other"] = new[] { "Other", "Прочее" },
+            ["ec_other"] = new[] { "Misc", "Прочее" },
         };
 
         static int Idx()
