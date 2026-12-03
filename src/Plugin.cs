@@ -18,7 +18,7 @@ namespace WKConsolePlus
             Instance = this;
             ToggleKey = Config.Bind("General", "ToggleKey", KeyCode.F7, "Key that opens the WKConsole++ menu.");
             Language = Config.Bind("General", "Language", "auto", "auto, en or ru.");
-            FontName = Config.Bind("General", "Font", "", "Part of a TMP font asset name to use (empty = the game's pixel font m3x6wk). Available names are logged when the menu is first opened.");
+            FontName = Config.Bind("General", "Font", "", "Part of a TMP font asset name to use (empty = the game's computer font Ticketing SDF Smooth). Available names are logged when the menu is first opened.");
             Preview3D = Config.Bind("General", "ItemPreview3D", true, "Render 3D previews of items (falls back to the 2D sprite if off or failed).");
         }
 

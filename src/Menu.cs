@@ -598,8 +598,9 @@ namespace WKConsolePlus
 
         // ---------- UI construction ----------
 
-        // The menu uses the game's own pixel font (m3x6wk, the one its UI uses) unless the config names another.
-        const string PixelFont = "m3x6wk SDF";
+        // The menu uses the font of the computers' perk headings and of the notice popup: Ticketing SDF Smooth.
+        const string PixelFont = "Ticketing SDF Smooth";
+        const string FontPopup = "UI/Popups/Popup-Notice-Generic";
         static TMP_FontAsset cachedFont;
 
         static TMP_FontAsset Font()
@@ -614,11 +615,26 @@ namespace WKConsolePlus
             var loaded = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
             var f = loaded.FirstOrDefault(x => string.Equals(x.name, want, StringComparison.OrdinalIgnoreCase))
                 ?? loaded.FirstOrDefault(x => x.name.IndexOf(want, StringComparison.OrdinalIgnoreCase) >= 0)
-                ?? FromDatabase(want); // not loaded yet: follow the database references
+                ?? FromPopup(want)
+                ?? FromDatabase(want);
             if (f == null)
                 f = CommandConsole.instance != null && CommandConsole.instance.historyText != null ? CommandConsole.instance.historyText.fontAsset : TMP_Settings.defaultFontAsset;
             cachedFont = f;
             return f;
+        }
+
+        // The notice popup is a game prefab in Resources; its texts carry the font, so it can be read without a level.
+        static TMP_FontAsset FromPopup(string fontName)
+        {
+            try
+            {
+                var popup = Resources.Load<GameObject>(FontPopup);
+                if (popup == null) return null;
+                foreach (var t in popup.GetComponentsInChildren<TMP_Text>(true))
+                    if (t.font != null && string.Equals(t.font.name, fontName, StringComparison.OrdinalIgnoreCase)) return t.font;
+            }
+            catch (System.Exception e) { Plugin.Log.LogWarning("Font from the popup failed: " + e.Message); }
+            return null;
         }
 
         // If the database is not ready, the console font is used.
