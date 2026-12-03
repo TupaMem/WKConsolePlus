@@ -1,0 +1,7 @@
+{
+  "name": "WKConsolePlus",
+  "version_number": "0.2.5",
+  "website_url": "",
+  "description": "Spawn menu for White Knuckle: give items and perks with a click (F7). Station-style perk cards with tooltips.",
+  "dependencies": []
+}

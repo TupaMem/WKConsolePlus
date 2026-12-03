@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>WKConsolePlus</AssemblyName>
+    <RootNamespace>WKConsolePlus</RootNamespace>
+    <Version>0.2.5</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <!-- Overridden by build.sh (docker); set these to your own game paths when building elsewhere. -->
+    <ManagedPath Condition="'$(ManagedPath)'==''">$(GamePath)/White Knuckle_Data/Managed</ManagedPath>
+    <BepInExPath Condition="'$(BepInExPath)'==''">$(GamePath)/BepInEx/core</BepInExPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(ManagedPath)/Assembly-CSharp.dll" Private="False" />
+    <Reference Include="$(ManagedPath)/Unity*.dll" Private="False" />
+    <Reference Include="$(ManagedPath)/ALINE.dll" Private="False" />
+    <Reference Include="$(BepInExPath)/BepInEx.dll" Private="False" />
+    <Reference Include="$(BepInExPath)/0Harmony.dll" Private="False" />
+  </ItemGroup>
+</Project>
